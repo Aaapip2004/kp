@@ -1,0 +1,152 @@
+:root {
+    --sidebar-bg: #ffffff;
+    --sidebar-border: #e9ecef;
+
+    /* Warna hijau utama yang elegan */
+    --primary-green: #047857;
+    --dark-green: #065f46;
+    --light-green-bg: #f0faf6; 
+
+    /* Warna teks yang jelas dan modern */
+    --text-color: #212529;
+    --text-color-light: #5a6268;
+    --text-color-white: #ffffff;
+    
+    --sidebar-width: 280px;
+}
+
+/* --- Container Sidebar Utama --- */
+/* DEFAULT: Gaya dasar untuk sidebar, juga berlaku untuk Offcanvas */
+.sidebar {
+    background: var(--sidebar-bg);
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column; 
+    border-right: 1px solid var(--sidebar-border);
+}
+
+/* KODE UNTUK RESPONSIF: Terapkan lebar 280px hanya di layar besar (>= 992px) */
+@media (min-width: 992px) {
+    .sidebar {
+        width: var(--sidebar-width);
+        min-width: var(--sidebar-width); /* Penting agar div sibling tidak memakan ruang */
+        min-height: 100vh;
+        position: sticky; /* Opsi: Menjaga sidebar tetap saat konten main di-scroll */
+        top: 0;
+    }
+}
+
+
+/* --- Logo Perusahaan (Brand) --- */
+.sidebar-brand {
+    padding: 1.25rem 1.5rem; 
+    border-bottom: 1px solid var(--sidebar-border);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem; /* Jarak antara logo dan teks */
+}
+
+.sidebar-brand span {
+    font-size: 1rem; 
+    font-weight: 700; 
+    color: var(--text-color);
+    line-height: 1.3;
+}
+
+.sidebar-brand .sidebar-logo-img {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--sidebar-border); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    
+    /* Efek hover yang elegan */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek "Keren": Logo akan membesar saat mouse mendekat */
+.sidebar-brand:hover .sidebar-logo-img {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* --- Navigasi Menu --- */
+.sidebar-nav {
+    padding: 1rem; /* Padding di sekitar daftar menu */
+}
+
+/* Style dasar untuk link menu */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    color: var(--text-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 5px;
+    font-weight: 500;
+    transition: all 0.2s ease-out;
+    text-decoration: none;
+}
+
+/* Style untuk ikon di menu */
+.sidebar-link i {
+    margin-right: 1rem; /* Jarak ikon & teks */
+    font-size: 1.2rem;
+    width: 20px; /* Lebar tetap agar teks sejajar */
+    text-align: center;
+    color: var(--text-color-light);
+    transition: color 0.2s ease-out;
+}
+
+/* Efek Hover: Geser ke kanan & ganti warna */
+.sidebar-link:hover {
+    background-color: var(--light-green-bg);
+    color: var(--dark-green);
+    transform: translateX(5px);
+}
+.sidebar-link:hover i {
+    color: var(--dark-green); /* Ikon ikut berubah warna */
+}
+
+/* Style Link Aktif: Menonjol dan jelas */
+.sidebar-link.active {
+    background-color: var(--primary-green);
+    color: var(--text-color-white) !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px -2px rgba(4, 120, 87, 0.4);
+}
+.sidebar-link.active i {
+    color: var(--text-color-white);
+}
+
+/* --- Profil Pengguna (di Bawah) --- */
+.user-profile {
+    margin-top: auto; /* Mendorong section ini ke paling bawah */
+    padding: 1rem;
+    border-top: 1px solid var(--sidebar-border);
+}
+
+.user-info-toggle {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+    color: #212529;
+}
+
+.user-info-toggle:hover {
+    background-color: var(--light-green-bg);
+}
+
+/* Style untuk avatar pengguna */
+.user-profile .user-avatar {
+    width: 40px;
+    height: 40px;
+    object-fit: cover; 
+    border: 2px solid var(--sidebar-border);
+}

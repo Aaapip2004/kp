@@ -1,0 +1,123 @@
+/*
+ * style.css
+ * Gaya Kustom untuk Dashboard PT Samudera Rejeki Perkasa
+ */
+
+:root {
+    /* Definisi variabel warna dasar yang digunakan di dashboard */
+    --primary: #4e73df; /* Warna utama (Biru) */
+    --success: #1cc88a; /* Warna sukses (Hijau) */
+    --info: #36b9cc;    /* Warna info (Cyan) */
+    --warning: #f6c23e; /* Warna peringatan (Kuning) */
+    --dark: #3a3b45;    /* Warna teks gelap (Hitam pekat) */
+    --secondary: #858796; /* Warna teks sekunder (Abu-abu) */
+}
+
+/* Gaya untuk kontainer utama */
+.container-fluid {
+    width: 100%;
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* --- Gaya Kartu Umum --- */
+
+/* Penyesuaian untuk semua card: Border halus dan sudut membulat */
+.card.shadow-sm {
+    border: 1px solid rgba(0, 0, 0, 0.08); 
+    border-radius: 0.5rem; 
+}
+
+.text-dark { color: var(--dark) !important; } 
+
+/* --- Gaya Kartu Sambutan (Welcome Card) --- */
+.card-body.p-4 {
+    padding: 1.5rem !important;
+    text-align: left; 
+}
+
+.card-title.h5.text-dark {
+    color: var(--dark) !important;
+    font-size: 1.25rem !important; /* Judul yang sedikit lebih besar */
+}
+
+.card-text.text-dark {
+    color: var(--dark) !important; /* Paragraf juga hitam */
+    font-size: 0.95rem; 
+    line-height: 1.5;
+}
+
+
+/* --- Gaya Kartu Ringkasan Data (Data Summary Cards) --- */
+
+.col-lg-3.col-md-6.mb-4 {
+    margin-bottom: 1.5rem !important;
+}
+
+.text-decoration-none.d-block {
+    display: block;
+    text-decoration: none;
+    height: 100%;
+}
+
+/* Class kustom summary-card: Menggunakan Border Top sebagai indikator */
+.card.summary-card {
+    border-radius: 0.5rem; 
+    border: 1px solid rgba(0, 0, 0, 0.08); 
+    border-top: 5px solid transparent; /* Border top tebal untuk warna */
+    transition: transform 0.2s, box-shadow 0.2s, border-top-color 0.2s;
+    min-height: 100px; 
+    display: flex;
+    align-items: stretch; 
+}
+
+.card.summary-card:hover {
+    /* Efek angkat dan shadow lebih jelas saat di-hover */
+    transform: translateY(-3px);
+    box-shadow: 0 0.8rem 1.5rem rgba(0, 0, 0, 0.1) !important; 
+}
+
+/* Warna border-top untuk indikator */
+.summary-card.border-success { border-top-color: var(--success) !important; }
+.summary-card.border-primary { border-top-color: var(--primary) !important; }
+.summary-card.border-warning { border-top-color: var(--warning) !important; }
+.summary-card.border-info { border-top-color: var(--info) !important; }
+
+/* Mengatur padding di card-body */
+.card-body {
+    flex-grow: 1; 
+    padding: 1rem !important;
+}
+
+/* Gaya untuk Teks Kategori (misalnya: Perizinan) */
+.text-xs.fw-bold.text-uppercase {
+    font-size: 0.75rem; 
+    letter-spacing: 0.05rem;
+    margin-bottom: 0.25rem !important;
+}
+.text-success { color: var(--success) !important; }
+.text-primary { color: var(--primary) !important; }
+.text-warning { color: var(--warning) !important; }
+.text-info { color: var(--info) !important; }
+
+
+/* Gaya untuk Jumlah Hitungan Data (Hitam Tebal) */
+.h5.mb-0.fw-bold {
+    font-size: 1.6rem; 
+    margin-bottom: 0 !important;
+    line-height: 1.2; 
+    color: var(--dark) !important; /* Memastikan hitam pekat */
+}
+
+/* Gaya untuk Icon */
+.col-auto i {
+    font-size: 2.5rem !important; 
+    opacity: 0.75;
+}
+
+/* Menghapus/Menimpa gaya border lama yang tidak digunakan */
+.card.border-start, .border-4, .border-5 {
+    border: initial !important; 
+}

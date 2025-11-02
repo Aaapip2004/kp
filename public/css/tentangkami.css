@@ -1,0 +1,279 @@
+/* ========================================= */
+/* Perbaikan pada tentankami.css untuk layout baru */
+/* ========================================= */
+
+:root {
+    /* --- VARIABEL KONSISTEN DENGAN regulasi.css --- */
+    --theme-color: #198754;   /* Warna success Bootstrap / Primary Green */
+    --theme-dark: #157347;     /* Versi lebih gelap untuk hover/active */
+    --theme-light: #e9f5ec;   /* Warna hover/subtle yang lebih halus */
+    --transition-speed: 0.3s;  /* Kecepatan transisi yang sama dengan regulasi.css */
+    /* ----------------------------------------------- */
+    
+    --dark-text: #2c3e50;      /* Teks Utama (Hampir Hitam) */
+    --secondary-text: #5d6d7e; /* Teks Paragraf (Abu-abu Kebiruan) */
+    --light-creamy: #fcfcf9;   /* Background umum */
+    --light-gray-warm: #f1f5f9; /* Background Struktur Organisasi / Visi-Misi */
+    --border-color: #e0e6ed;   /* Border tipis yang lebih lembut */
+    --shadow-color: rgba(25, 135, 84, 0.25); /* Soft shadow dari warna tema */
+    
+    /* VARIABEL UKURAN FONT BARU UNTUK JUDUL PROFESIONAL */
+    --h2-size: 2.3rem;   /* Ukuran untuk Judul Utama (h2/section-title) */
+    --h4-size: 1.5rem;   /* Ukuran untuk Sub-Judul (h4/card-title) */
+    --p-size: 1.05rem;   /* Ukuran untuk Paragraf */
+    --hero-h1-size: 3.8rem; /* Ukuran untuk Judul Hero */
+}
+
+/* Base & Utility Styles (sedikit disesuaikan) */
+body {
+    font-family: 'Inter', 'Poppins', sans-serif;
+    color: var(--dark-text);
+    /* --- MODIFIKASI/PENYEMPURNAAN --- */
+    line-height: 1.6; /* Sedikit lebih lega secara global */
+}
+
+.text-theme { color: var(--theme-color) !important; }
+.bg-theme { background-color: var(--theme-color) !important; }
+.bg-theme-light { background-color: var(--theme-light) !important; }
+.bg-light-creamy { background-color: var(--light-creamy); }
+.bg-light-gray-warm { background-color: var(--light-gray-warm) !important; }
+
+/* Hero Section */
+.hero-section {
+    min-height: 50vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Penyesuaian ukuran h1 di hero */
+.hero-section h1 {
+    font-size: var(--hero-h1-size);
+    font-weight: 800 !important; /* Lebih tebal */
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); /* Bayangan teks agar lebih menonjol */
+}
+
+/* Section Title Styling (STANDARISASI JUDUL UTAMA) */
+.section-title {
+    position: relative;
+    padding-bottom: 0.5rem;
+    font-size: var(--h2-size) !important; /* Gunakan variabel ukuran yang rapi */
+    font-weight: 700; 
+    color: var(--dark-text);
+}
+
+/* Icons */
+.icon-xl { font-size: 4rem; } /* --- MODIFIKASI/PENYEMPURNAAN: Ukuran ikon diperbesar --- */
+.icon-lg { font-size: 2.5rem; }
+
+/* ========================================= */
+/* BAGIAN: Sejarah Perusahaan (Top Section) */
+/* ========================================= */
+.sejarah-perusahaan-card {
+    background-color: #fff;
+    border-radius: 18px; /* Radius sedikit diperbesar */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Soft shadow yang lebih tebal */
+    overflow: hidden; 
+    transition: all var(--transition-speed) ease-in-out;
+    border: none; /* Hilangkan border, ganti dengan shadow */
+    padding: 0; 
+}
+
+.sejarah-perusahaan-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15), 0 0 0 3px var(--theme-light) !important; /* Shadow dan outline halus */
+    transform: translateY(-8px); /* Efek naik lebih terasa */
+}
+
+/* Berikan padding pada kolom teks, bukan pada card utama */
+.sejarah-perusahaan-card .col-lg-6:first-child {
+    padding: 3rem !important; /* Padding lebih besar untuk estetika */
+}
+
+
+.sejarah-perusahaan-card h2 {
+    font-weight: 800; /* Lebih tebal */
+    margin-bottom: 1.5rem;
+    color: var(--theme-color); /* Judul H2 di bagian Sejarah menggunakan warna tema */
+    font-size: var(--h2-size); 
+}
+
+.sejarah-perusahaan-card p {
+    line-height: 1.8;
+    color: var(--secondary-text);
+    margin-bottom: 1.5rem; /* Jarak antar paragraf lebih besar */
+    font-size: var(--p-size);
+}
+
+/* PENYESUAIAN GAMBAR AGAR LEBIH KECIL DAN DI TENGAH KANAN */
+.sejarah-perusahaan-image-wrapper {
+    /* Menggunakan padding lebih seimbang */
+    padding: 2rem; 
+    /* Gunakan Flexbox untuk penempatan */
+    display: flex;
+    /* Pusatkan gambar secara vertikal */
+    align-items: center; 
+    /* Dorong gambar ke KANAN */
+    justify-content: flex-end; 
+    /* Tambahkan background subtle untuk menonjolkan wrapper */
+    background-color: var(--theme-light);
+    height: 100%; /* Memastikan wrapper mengisi tinggi kolom */
+}
+
+.sejarah-perusahaan-image {
+    width: 100%;
+    /* Atur tinggi relatif */
+    height: 100%; 
+    /* Batasi lebar gambar agar tidak menyentuh tepi wrapper */
+    max-width: 95%; /* Mengisi hampir penuh wrapper */
+    /* PENTING: Menggunakan 'cover' untuk mengisi penuh ruang */
+    object-fit: cover; 
+    /* Beri radius dan bayangan agar terlihat seperti elemen mandiri */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Shadow lebih tebal */
+}
+/* ========================================= */
+/* BAGIAN: Visi, Misi, Tujuan (Bottom Section) */
+/* ========================================= */
+.vision-mission-goal-section {
+    background-color: var(--light-gray-warm); 
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+.vm-card { 
+    background-color: #fff;
+    border-radius: 18px; 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Soft shadow yang lebih tebal */
+    padding: 3rem; /* Padding lebih besar */
+    height: 100%; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: all var(--transition-speed) ease-in-out;
+    border: none;
+}
+
+.vm-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15), 0 0 0 3px var(--theme-color) !important; /* Shadow dan outline warna tema */
+    transform: translateY(-8px); 
+}
+
+.vm-card h4 {
+    font-weight: 700;
+    color: var(--dark-text); /* Judul H4 warna gelap, bukan warna tema */
+    margin-bottom: 1rem;
+    position: relative;
+    font-size: var(--h4-size);
+}
+
+.vm-card h4::after { 
+    /* --- MODIFIKASI/PENYEMPURNAAN: Garis pemisah yang lebih solid --- */
+    content: '';
+    display: block;
+    width: 60px; /* Garis lebih panjang */
+    height: 4px; /* Garis lebih tebal */
+    background-color: var(--theme-color); /* Warna tema solid */
+    margin-top: 0.8rem;
+    border-radius: 4px;
+}
+
+.vm-card p, .vm-card ul {
+    color: var(--secondary-text);
+    line-height: 1.8; /* Jarak baris lebih lega */
+    flex-grow: 1; 
+    font-size: var(--p-size); /* Ukuran paragraf standar untuk konsistensi */
+}
+
+.vm-card ul {
+    padding-left: 0; /* Hapus padding default */
+    list-style: none; 
+}
+
+.vm-card ul li {
+    margin-bottom: 1rem; /* Jarak antar list item lebih besar */
+    position: relative;
+    padding-left: 1.5rem; /* Ruang untuk pseudo-element */
+}
+
+.vm-card ul li:last-child {
+    margin-bottom: 0;
+}
+
+.vm-card ul li::before { 
+    /* --- MODIFIKASI/PENYEMPURNAAN: Bullet point kustom yang lebih mencolok --- */
+    content: '\2713'; /* Tanda centang unicode */
+    color: var(--theme-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* ========================================= */
+/* Struktur Organisasi (Tetap)              */
+/* ========================================= */
+.organizational-chart-container {
+    border-radius: 18px; 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.organizational-chart {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    
+    /* Penyesuaian ukuran Judul di Mobile */
+    .hero-section h1 { font-size: 2.8rem; }
+    .section-title { font-size: 2rem !important; }
+    .sejarah-perusahaan-card h2 { font-size: 2rem; }
+    .vm-card h4 { font-size: 1.4rem; }
+    .sejarah-perusahaan-card p { font-size: 1rem; }
+    
+    .sejarah-perusahaan-card {
+        /* Hapus efek hover di mobile */
+        transform: none !important;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05) !important;
+        border-color: var(--border-color);
+    }
+    
+    .sejarah-perusahaan-card .col-lg-6:first-child {
+        padding: 2rem !important; /* Sesuaikan padding teks di mobile */
+    }
+    
+.sejarah-perusahaan-image-wrapper {
+        height: 350px; /* Tinggi sedikit lebih besar */
+        margin-top: 0; 
+        /* Padding lebih kecil di mobile */
+        padding: 1.5rem; 
+        /* Pusatkan gambar di mobile */
+        justify-content: center; 
+    }
+    
+    .sejarah-perusahaan-image {
+        max-width: 100%; /* Memastikan gambar mengisi penuh di mobile */
+    }
+    
+    .vm-card {
+        /* Hapus efek hover di mobile */
+        transform: none !important;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05) !important;
+        border-color: var(--border-color);
+        padding: 2rem;
+    }
+    
+    .hero-section { min-height: 40vh; }
+    .hero-section p { font-size: 1rem; }
+}

@@ -1,0 +1,203 @@
+/* Variabel Kustom (Menambahkan kembali variabel dari file sebelumnya untuk konsistensi) */
+:root {
+    --primary-green: #198754; /* Warna success Bootstrap */
+    --transition-speed: 0.3s;
+    --light-green: #e9f5ec; /* Warna hover/subtle yang lebih halus */
+}
+
+/* Penerapan Font Global (Asumsi Anda menggunakan font 'Poppins' atau font yang mudah dibaca) */
+body {
+    background-color: #f8f9fa; /* A very light grey background */
+    font-family: 'Poppins', sans-serif; /* Pastikan font diterapkan jika Anda mengimpornya */
+}
+
+/* --- Search Bar Style --- */
+.search-form .form-control {
+    border-radius: 30px 0 0 30px; 
+    padding: 0.75rem 1.25rem;
+    border-right: none;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.search-form .form-control:focus {
+    /* Menggunakan variabel dan warna tema */
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25); 
+    border-color: var(--primary-green);
+}
+
+.search-form .btn {
+    /* Menggunakan warna tema dan transisi */
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+    border-radius: 0 30px 30px 0; 
+    padding: 0.75rem 1.5rem;
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.search-form .btn:hover {
+    /* Efek hover yang lebih subtle dan konsisten */
+    background-color: #146c43; /* Darker shade of green */
+    border-color: #146c43;
+    transform: none; /* Menghapus scale(1.05) yang mungkin mengganggu di layout responsif */
+    box-shadow: 0 0 10px rgba(25, 135, 84, 0.5);
+}
+
+/* --- Regulation Card Style --- */
+.regulation-card {
+    border: 1px solid #dee2e6; /* Tambahkan border tipis untuk visualisasi */
+    border-radius: 15px; 
+    transition: transform var(--transition-speed) ease-in-out, box-shadow var(--transition-speed) ease-in-out, border-color var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+}
+
+.regulation-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important; 
+    border-color: var(--primary-green); /* Border hijau saat hover */
+}
+
+.regulation-card .card-body {
+    flex-grow: 1;
+}
+
+.regulation-card .card-title {
+    color: #212529; 
+    min-height: 3em; 
+    display: flex;
+    align-items: center;
+    font-weight: 600; /* Sedikit lebih tebal */
+}
+
+.regulation-description {
+    line-height: 1.5;
+    height: calc(1.5em * 2); 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2; 
+    line-clamp: 2;   
+}
+
+/* --- Empty State (Not Found) Style --- */
+.empty-state {
+    background-color: #ffffff;
+    border-radius: 15px;
+    border: 1px dashed #ced4da;
+    padding: 2rem; /* Tambahkan padding agar lebih baik */
+}
+
+/* --- Pagination Style --- */
+.pagination .page-item .page-link {
+    border-radius: 50% !important; /* Pastikan bulat sempurna */
+    margin: 0 5px;
+    border: 1px solid #dee2e6; /* Border tipis untuk visual */
+    color: var(--primary-green); 
+    transition: all var(--transition-speed);
+}
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(25, 135, 84, 0.4);
+}
+.pagination .page-item:not(.active) .page-link:hover {
+    background-color: var(--light-green); /* Hover hijau muda dari variabel */
+    border-color: var(--primary-green);
+}
+
+/* ======================================= */
+/* 🚀 MEDIA QUERY UNTUK MOBILE (Max-width: 767.98px) */
+/* ======================================= */
+@media (max-width: 767.98px) {
+    
+    /* 📱 Hero Section */
+    .hero-section {
+        min-height: 25vh !important; /* Sedikit lebih pendek */
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem !important; /* Ukuran yang lebih wajar untuk mobile */
+    }
+
+    /* 🔍 Search Bar */
+    .search-form .input-group {
+        display: flex; 
+        flex-wrap: nowrap; /* Pastikan input dan tombol tetap sejajar */
+    }
+
+    .search-form .form-control,
+    .search-form .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .search-form .btn:hover {
+        transform: none; /* Nonaktifkan efek scale di mobile */
+    }
+
+    /* 🧱 Regulation Card */
+    .regulation-card {
+        transform: none !important; /* Hapus efek lift/hover */
+        box-shadow: none !important; /* Hapus bayangan hover */
+        margin-bottom: 1rem; /* Tambahkan margin agar ada jarak antar kartu */
+    }
+    
+    .regulation-card:hover {
+        transform: none !important;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important; /* Bayangan default */
+        border-color: #dee2e6;
+    }
+
+    .regulation-card .card-body {
+        /* Mengatasi flex-direction column yang mungkin dibuat oleh Bootstrap */
+        flex-direction: column !important; 
+        align-items: flex-start !important; 
+        gap: 0.5rem !important; 
+        padding: 1rem !important; 
+    }
+    
+    .regulation-card .card-title {
+        font-size: 1rem; /* Ukuran judul yang lebih kecil */
+        min-height: unset; 
+    }
+
+    /* 📥 Tombol Preview (dibuat full-width di mobile) */
+    .regulation-card .flex-shrink-0.ms-auto {
+        width: 100%; 
+        margin-top: 0.5rem !important; 
+        margin-left: 0 !important; 
+    }
+
+    .regulation-card .flex-shrink-0.ms-auto .btn {
+        width: 100%; 
+        /* Padding lebih kecil */
+        padding: 0.375rem 0.75rem;
+    }
+    
+    /* 📃 Ikon PDF */
+    .regulation-card .flex-shrink-0.text-center {
+        display: block !important; 
+        width: 100%;
+        text-align: left !important;
+    }
+    .regulation-card .bi-file-earmark-pdf-fill {
+        font-size: 2rem !important; /* Ukuran ikon yang lebih kecil */
+        color: var(--primary-green);
+    }
+
+    /* 🔢 Paginasi */
+    .pagination {
+        justify-content: center !important; 
+        padding: 0.5rem 0;
+    }
+    .pagination .page-item .page-link {
+        margin: 0 2px; /* Jarak antar tombol lebih rapat */
+        padding: 0.5rem 0.6rem; /* Ukuran tombol lebih kecil */
+        font-size: 0.85rem;
+    }
+}

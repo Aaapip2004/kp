@@ -1,0 +1,110 @@
+/* Custom Font (Gunakan font modern yang mudah dibaca) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Variabel Kustom */
+:root {
+    --primary-green: #198754; /* Warna success Bootstrap */
+    --transition-speed: 0.3s;
+}
+
+/* Penerapan Font Global */
+.custom-font {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- Bagian Gaya Kartu & Hover --- */
+.card-custom {
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.card-hover-effect {
+    transition: all var(--transition-speed) ease-in-out;
+}
+
+.card-hover-effect:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important; 
+    border-color: var(--primary-green) !important;
+}
+
+/* --- Penyesuaian Teks & Warna --- */
+.hero-section h1 {
+    font-weight: 700; /* Font Poppins Bold */
+    letter-spacing: 1px;
+    /* Tambahkan margin bawah untuk mobile nanti */
+}
+
+.bg-success-subtle {
+    background-color: #d1e7dd !important; 
+}
+.bg-primary-subtle {
+    background-color: #cfe2ff !important; 
+}
+
+.card-body .card-text, .card-body small {
+    color: #212529 !important; /* Warna text-dark Bootstrap */
+}
+
+/* --- Gaya Paginasi --- */
+.pagination .page-item .page-link {
+    color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+}
+
+/* ======================================= */
+/* ====== MEDIA QUERIES UNTUK MOBILE ====== */
+/* ======================================= */
+
+@media (max-width: 576px) {
+    /* 📱 Penyesuaian Global pada Layar Sangat Kecil (Mobile) */
+    
+    /* Kurangi padding/margin keseluruhan agar elemen tidak terlalu sempit */
+    body {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    /* 📢 Penyesuaian Hero Section */
+    .hero-section h1 {
+        /* Kurangi ukuran font untuk menghemat ruang */
+        font-size: 1.75rem; 
+        /* Kurangi letter spacing agar tidak terlalu renggang */
+        letter-spacing: 0.5px;
+        /* Beri ruang di bawah judul */
+        margin-bottom: 1rem; 
+    }
+
+    /* 🧱 Penyesuaian Kartu */
+    .card-custom {
+        /* Hapus efek hover di mobile (karena tidak ada kursor) */
+        transform: none !important; 
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important; /* Bayangan tipis standar */
+        margin-bottom: 1rem; /* Tambahkan sedikit ruang di bawah setiap kartu */
+    }
+
+    /* Nonaktifkan efek hover secara eksplisit untuk sentuhan */
+    .card-hover-effect:hover {
+        transform: none; 
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+        border-color: initial !important; 
+    }
+
+    /* 🔢 Penyesuaian Paginasi */
+    .pagination {
+        /* Rata tengah paginasi */
+        justify-content: center !important; 
+        /* Beri ruang agar tidak menempel */
+        margin-top: 15px; 
+    }
+
+    .pagination .page-item .page-link {
+        padding: 0.5rem 0.75rem; 
+        font-size: 0.875rem;
+    }
+}

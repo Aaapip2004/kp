@@ -1,0 +1,21 @@
+        .hero-dokling {
+            /* Warna hijau sukses Bootstrap */
+            background-color: #198754; 
+            padding: 4rem 0;
+            color: white;
+            text-align: center;
+        }
+        .card-title-link {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        .card-title-link:hover {
+            color: #157347; /* Hijau yang lebih gelap saat hover */
+        }
+        .card.transition-3d-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,.15)!important;
+            transition: all 0.3s ease;
+        }
+    

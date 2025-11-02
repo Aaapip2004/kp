@@ -1,0 +1,53 @@
+.nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease-in-out;
+}
+
+.nav-link:hover {
+    color: #000000 !important; /* Contoh: Mengubah warna link saat dihover */
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-item .nav-link:hover {
+    border-bottom: 2px solid #000000;
+    padding-bottom: 5px;
+}
+
+/* ========================================= */
+/* Penyesuaian Responsif untuk Mobile */
+/* ========================================= */
+@media (max-width: 992px) {
+    
+    /* 1. Mengurangi ukuran brand/logo di mobile */
+    .navbar-brand {
+        font-size: 1.25rem; 
+    }
+    
+    /* 2. Menonaktifkan/Menyederhanakan efek hover di mobile */
+    /* Hover tidak relevan di layar sentuh, menonaktifkan border-bottom */
+    .nav-link:hover {
+        /* Mengembalikan warna agar tidak mengganggu, atau biarkan default */
+        color: inherit !important; 
+    }
+
+    .navbar-nav .nav-item .nav-link:hover {
+        /* Menonaktifkan efek border-bottom yang bisa mengganggu di mobile */
+        border-bottom: none !important;
+        padding-bottom: 0 !important; 
+    }
+    
+    /* Tambahan: Menyesuaikan gaya link saat di dalam menu yang terbuka (jika menggunakan Bootstrap Collapse) */
+    .navbar-nav .nav-item .nav-link {
+        padding: 0.75rem 1rem; /* Memberikan padding yang cukup untuk sentuhan */
+    }
+
+    /* Penyesuaian padding atas konten utama di mobile */
+    /* ATURAN INI HANYA BERLAKU DI LAYAR <= 992px (Mobile) */
+    main {
+        padding-top: 80px; /* Jarak yang disesuaikan untuk mobile tetap ada */
+    }
+}
